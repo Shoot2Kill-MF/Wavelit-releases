@@ -53,19 +53,19 @@
   "rewrites": [
     {
       "source": "/js/:path*",
-      "destination": "https://cdn.jsdelivr.net/gh/Shoot2Kill-MF/Wavelit-releases@2707d8290f33130dea748f7e6ec36495f3e4a452/website/js/:path*"
+      "destination": "https://cdn.jsdelivr.net/gh/Shoot2Kill-MF/Wavelit-releases@33290282664e96d81a88cc820c112dcb6207ebb6/website/js/:path*"
     },
     {
       "source": "/css/:path*",
-      "destination": "https://cdn.jsdelivr.net/gh/Shoot2Kill-MF/Wavelit-releases@2707d8290f33130dea748f7e6ec36495f3e4a452/website/css/:path*"
+      "destination": "https://cdn.jsdelivr.net/gh/Shoot2Kill-MF/Wavelit-releases@33290282664e96d81a88cc820c112dcb6207ebb6/website/css/:path*"
     },
     {
       "source": "/img/:path*",
-      "destination": "https://cdn.jsdelivr.net/gh/Shoot2Kill-MF/Wavelit-releases@2707d8290f33130dea748f7e6ec36495f3e4a452/website/img/:path*"
+      "destination": "https://cdn.jsdelivr.net/gh/Shoot2Kill-MF/Wavelit-releases@33290282664e96d81a88cc820c112dcb6207ebb6/website/img/:path*"
     },
     {
       "source": "/fonts/:path*",
-      "destination": "https://cdn.jsdelivr.net/gh/Shoot2Kill-MF/Wavelit-releases@2707d8290f33130dea748f7e6ec36495f3e4a452/website/fonts/:path*"
+      "destination": "https://cdn.jsdelivr.net/gh/Shoot2Kill-MF/Wavelit-releases@33290282664e96d81a88cc820c112dcb6207ebb6/website/fonts/:path*"
     }
   ]
 }
