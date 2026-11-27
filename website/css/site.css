@@ -216,3 +216,4 @@ kbd { border-radius: 0; background: transparent; border-color: var(--line2); fon
 .dlnote p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--haze); } .dlnote b { color: var(--text); font-weight: 500; }
 .dlnote .btn { flex: none; }
 @media (max-width: 520px) { .dlnote { flex-direction: column; align-items: stretch; } }
+.btn.soon, .btn.soon:hover { background: transparent; color: var(--haze); border-color: var(--line2); box-shadow: none; cursor: default; }

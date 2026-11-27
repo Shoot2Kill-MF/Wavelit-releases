@@ -5,10 +5,12 @@
     download: 'https://github.com/Shoot2Kill-MF/Wavelit-releases/releases/latest/download/Wavelit-Setup.exe',
     buy: '/#pricing',
     restore: 'restore.html',
-    support: 'mailto:support@example.com',
+    support: 'https://github.com/Shoot2Kill-MF/Wavelit-releases/issues',
     price: 'US$4.99',
   };
   document.querySelectorAll('[data-link]').forEach((a) => { a.href = SITE[a.dataset.link] || '#'; });
+  // No checkout yet: say so on the button rather than linking back to this page
+  if (SITE.buy.startsWith('/#')) document.querySelectorAll('[data-link=buy]').forEach((a) => { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); a.classList.add('soon'); a.textContent = 'Checkout opens soon'; });
 
   // After a download starts, say what Windows will show, since the installer is new to SmartScreen
   const dl = document.createElement('div'); dl.className = 'dlnote'; dl.setAttribute('role', 'status'); dl.hidden = true;
