@@ -19,6 +19,12 @@
   document.body.append(dl);
   if (/\.exe$/i.test(SITE.download)) document.querySelectorAll('[data-link=download]').forEach((a) => a.addEventListener('click', () => { dl.hidden = false; }));
   document.querySelectorAll('[data-price], [data-price-short]').forEach((e) => { e.textContent = SITE.price; });
+  // The same price in the visitor's currency, worked out by our own server from the country of the connection
+  fetch('/api/price').then((r) => (r.ok ? r.json() : null)).then((j) => {
+    if (!j || !j.ok || !j.local || typeof j.label !== 'string') return;
+    document.querySelectorAll('[data-price], [data-price-short]').forEach((e) => { e.textContent = j.label; e.title = `${j.base}, converted at today's rate`; });
+    const fx = document.getElementById('fx'); if (fx) { fx.textContent = `Shown in your currency at today's rate (${j.base}). Checkout shows the exact amount.`; fx.hidden = false; }
+  }).catch(() => {});
 
   // ?shot&manual: time only moves when a recorder calls sonaraStep(ms), so every frame of a promo clip is exact
   const MANUAL = /[?&]manual\b/.test(location.search) && /[?&]shot\b/.test(location.search);
