@@ -40,5 +40,23 @@
       "destination": "https://github.com/Shoot2Kill-MF/Wavelit-releases/releases/latest/download/Wavelit-Setup.exe",
       "permanent": false
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/js/:path*",
+      "destination": "https://cdn.jsdelivr.net/gh/Shoot2Kill-MF/Wavelit-releases@f1c040ddea01d17f3e2f9b53b637ec96c142019b/website/js/:path*"
+    },
+    {
+      "source": "/css/:path*",
+      "destination": "https://cdn.jsdelivr.net/gh/Shoot2Kill-MF/Wavelit-releases@f1c040ddea01d17f3e2f9b53b637ec96c142019b/website/css/:path*"
+    },
+    {
+      "source": "/img/:path*",
+      "destination": "https://cdn.jsdelivr.net/gh/Shoot2Kill-MF/Wavelit-releases@f1c040ddea01d17f3e2f9b53b637ec96c142019b/website/img/:path*"
+    },
+    {
+      "source": "/fonts/:path*",
+      "destination": "https://cdn.jsdelivr.net/gh/Shoot2Kill-MF/Wavelit-releases@f1c040ddea01d17f3e2f9b53b637ec96c142019b/website/fonts/:path*"
+    }
   ]
 }
