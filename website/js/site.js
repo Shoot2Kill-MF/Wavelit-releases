@@ -22,10 +22,10 @@
   // The same price in the visitor's currency, worked out by our own server from the country of the connection
   fetch('/api/price').then((r) => (r.ok ? r.json() : null)).then((j) => {
     if (!j || !j.ok || !j.local || typeof j.label !== 'string') return;
-    document.querySelectorAll('[data-price], [data-price-short]').forEach((e) => { e.textContent = j.label; e.title = `${j.base}, converted at today's rate`; });
+    document.querySelectorAll('[data-price], [data-price-short]').forEach((e) => { e.textContent = j.label; if (!j.exact) e.title = `${j.base}, converted at today's rate`; });
     const free = document.querySelector('.plan:not(.pro) .amount');
     if (free && j.currency) try { free.textContent = new Intl.NumberFormat('en', { style: 'currency', currency: j.currency, maximumFractionDigits: 0 }).format(0); } catch (e) { /* keep US$0 */ }
-    const fx = document.getElementById('fx'); if (fx) { fx.textContent = `Shown in your currency at today's rate (${j.base}). Checkout shows the exact amount.`; fx.hidden = false; }
+    const fx = document.getElementById('fx'); if (fx && j.note) { fx.textContent = j.note; fx.hidden = false; }
   }).catch(() => {});
 
   // ?shot&manual: time only moves when a recorder calls sonaraStep(ms), so every frame of a promo clip is exact
