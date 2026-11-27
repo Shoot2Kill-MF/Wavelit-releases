@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wavelit — your music, drawn on your desktop</title>
+<meta name="description" content="A live music visualizer, synced lyrics and screen glow that live on your Windows wallpaper. Free to use; Pro is a one-time purchase.">
+<meta property="og:title" content="Wavelit — your music, drawn on your desktop">
+<meta property="og:description" content="A live visualizer, synced lyrics and screen glow on your Windows wallpaper.">
+<meta property="og:image" content="https://wavelit.vercel.app/img/og.png">
+<meta property="og:url" content="https://wavelit.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon-64.png">
+<link rel="preload" href="fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="js/app/lyricstyles.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="index.html"><img src="img/icon-64.png" alt="" width="28" height="28">Wavelit</a>
+  <nav aria-label="Main"><a href="#styles">Visualizers</a><a href="#lyrics">Lyrics</a><a href="#light">Glow</a><a href="#fullscreen">Full screen</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a></nav>
+  <a class="btn small" data-link="download" href="#">Download</a>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="heroring" aria-hidden="true"><canvas id="heroviz"></canvas><img src="img/demo-cover.jpg" alt=""></div>
+    <h1>Your music, drawn on your desktop.</h1>
+    <p class="lede">A live visualizer, lyrics that light up word by word and a glow around your screen, on your Windows wallpaper. It moves with whatever you play.</p>
+    <div class="cta">
+      <a class="btn primary" data-link="download" href="#">Download for Windows</a>
+      <button class="btn ghost" id="sound" type="button" aria-pressed="false">Play the demo with sound</button>
+    </div>
+    <p class="fine">Free to use. Pro <span data-price>US$4.99</span> once. 7-day trial included. Windows 10 and 11.</p>
+  </section>
+
+  <section class="stagewrap" aria-label="Live demo">
+    <div class="stage" id="stage">
+      <div class="desk" id="desk">
+        <div class="wall"></div>
+        <div class="clock" id="clock"></div>
+        <div class="widget viz"><canvas id="viz" width="520" height="300"></canvas><div class="np"><img src="img/demo-cover.jpg" alt=""><b id="t">Midnight Drive</b><span>The Neon Hours</span></div></div>
+        <div class="widget lyr"><div id="ly" class="lyhost s-scroll"></div></div>
+        <div class="taskbar"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <canvas class="glowlayer" id="glow" aria-hidden="true"></canvas>
+    </div>
+    <div class="horizon" aria-hidden="true"></div>
+    <div class="controls">
+      <div class="group"><span class="lab">Visualizer</span><div class="chips" id="vizChips"></div></div>
+      <div class="group"><span class="lab">Lyrics</span><div class="chips" id="lyrChips"></div></div>
+      <div class="group"><span class="lab">Screen glow</span><div class="chips" id="glowChips"></div></div>
+    </div>
+    <p class="note">This is the app's own renderer, playing a built-in loop. On your PC it follows the music you play.</p>
+  </section>
+
+  <section class="facts" aria-label="How it works">
+    <div><h3>It sits on your wallpaper</h3><p>Under your windows and above your desktop picture. Rest the pointer on it and drag it anywhere; double-click it for the next look.</p></div>
+    <div><h3>Any player works</h3><p>Spotify, YouTube in a browser, Apple Music, games. The visuals follow the sound; the title, cover and lyrics come from Windows' media controls.</p></div>
+    <div><h3>Light on your machine</h3><p>It stops drawing when a window covers it and slows down when nothing is playing.</p></div>
+  </section>
+
+  <section class="styles" id="styles">
+    <h2>Twenty-five ways to see a song</h2>
+    <p class="sub">Six are free. The other nineteen come with Pro.</p>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <section class="styles" id="lyrics">
+    <h2>Every word lands as it is sung</h2>
+    <p class="sub">Nineteen lyric styles, all free. Big type with a block of colour under the word being sung, lines that arrive as messages, a song typed out as code, words joined into constellations. Common words get a small icon.</p>
+    <div class="lygal" id="lyGallery"></div>
+  </section>
+
+  <section class="styles" id="light">
+    <h2>Light around your whole screen</h2>
+    <p class="sub">Seventeen styles of glow that run along the edges of your display while you work. Rim wraps the screen in a soft band of light in two colours, from the album or your own. Point at one to see it move.</p>
+    <div class="gallery glowgal" id="glowGallery"></div>
+  </section>
+
+  <section class="styles fs" id="fullscreen">
+    <h2>Press Ctrl+Alt+F and the display becomes the player</h2>
+    <p class="sub">The cover's colours fill the room, and every bass hit sends a ripple out from the cover. Or switch to Motion artwork: the cover itself fills the screen and drifts with the music. Step away for a few minutes and it opens on its own. Try the keys below.</p>
+    <div class="fsdemo" id="fsdemo">
+      <div class="fsbg" id="fsbg"></div>
+      <div class="fsart" aria-hidden="true"><img class="fsab" src="img/demo-cover.jpg" alt=""><img class="fsaf" src="img/demo-cover.jpg" alt=""></div>
+      <canvas id="fsrim" aria-hidden="true"></canvas>
+      <canvas id="fsviz" aria-hidden="true"></canvas>
+      <img class="fscover" id="fscover" src="img/demo-cover.jpg" alt="">
+      <div class="fsinfo"><b>Midnight Drive</b><span>The Neon Hours</span></div>
+    </div>
+    <div class="controls">
+      <div class="group"><span class="lab">Visualizer <kbd>V</kbd></span><div class="chips" id="fsViz"></div></div>
+      <div class="group"><span class="lab">Look <kbd>A</kbd></span><div class="chips" id="fsLook"></div></div>
+      <div class="group"><span class="lab">Colours <kbd>C</kbd></span><div class="chips" id="fsCol"></div></div>
+    </div>
+  </section>
+
+  <section class="split">
+    <div>
+      <h2>Lyrics that keep time</h2>
+      <p>When a song comes with word timings, every word lights on its own beat; otherwise each word gets its share of the line from its syllables. If a song is slightly off, nudge it once and it stays fixed. No lyrics? The lyrics check in Wavelit's settings shows why. Missing or wrong? Edit the words and tap along to time them.</p>
+    </div>
+    <div>
+      <h2>Your audio stays on your PC</h2>
+      <p>Sound is analysed on your computer and goes nowhere. To find lyrics and missing covers it sends only the song title and artist, and you can turn that off.</p>
+    </div>
+  </section>
+
+  <section class="pricing" id="pricing">
+    <h2>One price, no subscription</h2>
+    <div class="plans">
+      <div class="plan">
+        <h3>Free</h3>
+        <p class="amount">US$0</p>
+        <ul><li>6 visualizers</li><li>All 19 lyric styles</li><li>Clock and album cover widgets</li><li>Lyrics editor</li><li>4 scenes</li></ul>
+        <a class="btn" data-link="download" href="#">Download</a>
+      </div>
+      <div class="plan pro">
+        <h3>Pro</h3>
+        <p class="amount"><span data-price-short>US$4.99</span> <small>once</small></p>
+        <ul><li>All 25 visualizers</li><li>17 screen glow styles, Rim included, and the taskbar spectrum</li><li>Full screen player with Motion artwork</li><li>Idle player</li><li>Mood sync and cursor trail</li><li>All 9 scenes</li><li>Every look added later</li><li>Up to 3 PCs</li></ul>
+        <a class="btn primary" data-link="buy" href="#">Buy Pro</a>
+      </div>
+    </div>
+    <p class="fine">Every download starts with 7 days of Pro, no card needed. After that the free looks stay free, and Pro looks play as 30-second previews.</p>
+  </section>
+
+  <section class="faq" id="faq">
+    <h2>Questions</h2>
+    <details><summary>Which versions of Windows does it run on?</summary><p>Windows 10 and Windows 11, 64-bit.</p></details>
+    <details><summary>Will it slow down my games?</summary><p>It stops drawing while a full window covers it, and it lowers its frame rate when nothing is playing. You can also cap the frame rate in its settings.</p></details>
+    <details><summary>Which music players does it work with?</summary><p>The visuals work with any sound your PC plays. The title, cover and lyrics work with players that show up in Windows' media controls, which includes Spotify, browsers, Apple Music and most others.</p></details>
+    <details><summary>Where do the lyrics come from?</summary><p>From LRCLIB, an open lyrics library. Lyrics there are timed by line, and some by word; Wavelit times the rest word by word from their syllables. When a song has none, you can add your own in the lyrics editor.</p></details>
+    <details><summary>How many computers can I use Pro on?</summary><p>Up to three at once. You can move a licence from one PC to another in Settings → Pro.</p></details>
+    <details><summary>I lost my licence key.</summary><p>It is in your receipt email. You can also <a data-link="restore" href="#">look it up here</a>.</p></details>
+    <details><summary>Is there a Mac version?</summary><p>Not yet.</p></details>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>© 2026 Wavelit</span>
+  <nav aria-label="Legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="restore.html">Find my licence key</a><a data-link="support" href="#">Contact</a></nav>
+</footer>
+
+<script src="js/app/analysis.js"></script>
+<script src="js/app/motion.js"></script>
+<script src="js/app/viz.js"></script>
+<script src="js/app/layouts.js"></script>
+<script src="js/app/glowstyles.js"></script>
+<script src="js/app/lyricscore.js"></script>
+<script src="js/app/wordicons.js"></script>
+<script src="js/app/lyricstyles.js"></script>
+<script src="js/app/fft.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
