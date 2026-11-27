@@ -5,6 +5,8 @@
 // rate, so this is a close guide rather than the exact charge.
 
 const BASE_USD = 4.99;                                    // set by `npm run configure` from launch.config.json
+// Exact prices for chosen currencies (the same ones go into Dodo → product → Localized Pricing). Others are converted live.
+const FIXED = {"INR":449,"EUR":4.99,"GBP":3.99,"CAD":6.99,"AUD":7.99,"JPY":800};   // set by `npm run configure` from localPrices
 const RATES_URL = 'https://open.er-api.com/v6/latest/USD';
 const RATES_TTL = 6 * 3600 * 1000;
 
@@ -39,16 +41,18 @@ function format(amount, currency) {
   return new Intl.NumberFormat('en', { style: 'currency', currency, minimumFractionDigits: whole ? 0 : digits, maximumFractionDigits: whole ? 0 : digits }).format(value);
 }
 
-async function priceFor(country, fetch = globalThis.fetch, base = BASE_USD) {
+async function priceFor(country, fetch = globalThis.fetch, base = BASE_USD, fixed = FIXED) {
   const cc = String(country || '').toUpperCase().slice(0, 2);
   const currency = CURRENCY[cc] || 'USD';
-  const out = { ok: true, country: cc || null, currency: 'USD', amount: base, label: usd(base), base: usd(base), local: false };
+  const out = { ok: true, country: cc || null, currency: 'USD', amount: base, label: usd(base), base: usd(base), local: false, exact: true, note: '' };
   if (currency === 'USD') return out;
+  if (fixed[currency] > 0) return { ...out, currency, amount: fixed[currency], label: format(fixed[currency], currency), local: true, exact: true };
   const r = await rates(fetch);
   const rate = r && r[currency];
   if (!rate || !(rate > 0)) return out;
   const amount = base * rate;
-  return { ...out, currency, amount: Math.round(amount * 100) / 100, label: format(amount, currency), local: true };
+  return { ...out, currency, amount: Math.round(amount * 100) / 100, label: format(amount, currency), local: true, exact: false,
+    note: `Shown in your currency at today's rate (${out.base}). Checkout shows the exact amount.` };
 }
 
 // Adapter for Vercel (and any Node http server). ?country=XX overrides the detected country, for testing.
@@ -62,4 +66,4 @@ function vercel() {
   };
 }
 
-module.exports = { priceFor, format, vercel, CURRENCY, BASE_USD, _reset: () => { cache = { at: 0, rates: null }; } };
+module.exports = { priceFor, format, vercel, CURRENCY, BASE_USD, FIXED, _reset: () => { cache = { at: 0, rates: null }; } };
