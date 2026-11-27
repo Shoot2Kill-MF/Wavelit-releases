@@ -233,7 +233,7 @@
     const d = document.createElement('div'); d.className = 'lytile';
     const frame = document.createElement('div'); frame.className = 'lyframe';
     const host = document.createElement('div'); host.className = 'lyhost s-' + id; host.style.setProperty('--accent', pal.hex[1]); host.style.setProperty('--ink', inkFor(pal.hex[1]));
-    const sp = document.createElement('span'); sp.textContent = label;
+    const sp = document.createElement('span'); sp.textContent = label + ' · Pro';
     frame.appendChild(host); d.append(frame, sp); $('#lyGallery').append(d);
     return { r: LS.createRenderer(document, host, id, { icons: true }), idx: -2, frame };
   });
