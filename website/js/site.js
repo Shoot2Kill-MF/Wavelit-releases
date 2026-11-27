@@ -9,6 +9,13 @@
     price: 'US$4.99',
   };
   document.querySelectorAll('[data-link]').forEach((a) => { a.href = SITE[a.dataset.link] || '#'; });
+
+  // After a download starts, say what Windows will show, since the installer is new to SmartScreen
+  const dl = document.createElement('div'); dl.className = 'dlnote'; dl.setAttribute('role', 'status'); dl.hidden = true;
+  dl.innerHTML = '<p><b>Your download has started.</b> Open Wavelit-Setup.exe when it finishes. If Windows says it protected your PC, choose <b>More info</b>, then <b>Run anyway</b>. That message appears for new apps until enough people have installed them.</p><button type="button" class="btn small">Got it</button>';
+  dl.querySelector('button').onclick = () => { dl.hidden = true; };
+  document.body.append(dl);
+  if (/\.exe$/i.test(SITE.download)) document.querySelectorAll('[data-link=download]').forEach((a) => a.addEventListener('click', () => { dl.hidden = false; }));
   document.querySelectorAll('[data-price], [data-price-short]').forEach((e) => { e.textContent = SITE.price; });
 
   // ?shot&manual: time only moves when a recorder calls sonaraStep(ms), so every frame of a promo clip is exact
