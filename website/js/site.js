@@ -23,6 +23,8 @@
   fetch('/api/price').then((r) => (r.ok ? r.json() : null)).then((j) => {
     if (!j || !j.ok || !j.local || typeof j.label !== 'string') return;
     document.querySelectorAll('[data-price], [data-price-short]').forEach((e) => { e.textContent = j.label; e.title = `${j.base}, converted at today's rate`; });
+    const free = document.querySelector('.plan:not(.pro) .amount');
+    if (free && j.currency) try { free.textContent = new Intl.NumberFormat('en', { style: 'currency', currency: j.currency, maximumFractionDigits: 0 }).format(0); } catch (e) { /* keep US$0 */ }
     const fx = document.getElementById('fx'); if (fx) { fx.textContent = `Shown in your currency at today's rate (${j.base}). Checkout shows the exact amount.`; fx.hidden = false; }
   }).catch(() => {});
 
