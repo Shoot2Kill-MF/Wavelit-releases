@@ -8,5 +8,7 @@ for (const f of ['analysis.js', 'motion.js', 'viz.js', 'layouts.js', 'glowstyles
 const fft = fs.readFileSync(path.join(root, 'lib', 'fft.js'), 'utf8').replace("'use strict';", "(function (module) { 'use strict';") + '\n})(window.__fftModule = { exports: {} }); window.SonaraFFT = window.__fftModule.exports;\n';
 fs.writeFileSync(path.join(out, 'fft.js'), fft);
 fs.copyFileSync(path.join(root, 'server', 'lib', 'core.js'), path.join(api, '_lib', 'core.js'));
+fs.copyFileSync(path.join(root, 'server', 'lib', 'price.js'), path.join(api, '_lib', 'price.js'));
 for (const a of ['activate', 'refresh', 'deactivate', 'health']) fs.writeFileSync(path.join(api, a + '.js'), `module.exports = require('./_lib/core').vercel('${a}');\n`);
+fs.writeFileSync(path.join(api, 'price.js'), "module.exports = require('./_lib/price').vercel();\n");
 console.log('website ready:', fs.readdirSync(out).join(', '));

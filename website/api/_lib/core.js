@@ -64,7 +64,7 @@ function dodo(env, fetch) {
 }
 // Gumroad counts verifications instead of tracking computers, so the device limit is enforced on that count.
 function gumroad(env, fetch) {
-  const limit = Number(env.DEVICE_LIMIT || 3);
+  const limit = Number(env.DEVICE_LIMIT || 2);
   const verify = (key, increment) => fetch('https://api.gumroad.com/v2/licenses/verify', {
     method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, signal: AbortSignal.timeout(10000),
     body: new URLSearchParams({ product_id: env.PRODUCT_ID || '', license_key: key, increment_uses_count: String(increment) }).toString(),
