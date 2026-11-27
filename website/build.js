@@ -11,4 +11,16 @@ fs.copyFileSync(path.join(root, 'server', 'lib', 'core.js'), path.join(api, '_li
 fs.copyFileSync(path.join(root, 'server', 'lib', 'price.js'), path.join(api, '_lib', 'price.js'));
 for (const a of ['activate', 'refresh', 'deactivate', 'health']) fs.writeFileSync(path.join(api, a + '.js'), `module.exports = require('./_lib/core').vercel('${a}');\n`);
 fs.writeFileSync(path.join(api, 'price.js'), "module.exports = require('./_lib/price').vercel();\n");
+// Stamp every script and stylesheet link with a hash of their contents, so browsers fetch new copies after a change
+{
+  const crypto = require('crypto'), web = __dirname, h = crypto.createHash('sha1');
+  const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
+  for (const f of [...walk(path.join(web, 'js')), ...walk(path.join(web, 'css'))].sort()) h.update(fs.readFileSync(f));
+  const v = h.digest('hex').slice(0, 10);
+  for (const f of fs.readdirSync(web).filter((n) => n.endsWith('.html'))) {
+    const file = path.join(web, f), html = fs.readFileSync(file, 'utf8');
+    const out = html.replace(/((?:href|src)="\/?(?:js|css)\/[^"?]+\.(?:js|css))(?:\?v=[0-9a-f]+)?"/g, `$1?v=${v}"`);
+    if (out !== html) fs.writeFileSync(file, out);
+  }
+}
 console.log('website ready:', fs.readdirSync(out).join(', '));
