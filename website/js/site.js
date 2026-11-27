@@ -5,7 +5,7 @@
     download: 'https://github.com/Shoot2Kill-MF/Wavelit-releases/releases/latest/download/Wavelit-Setup.exe',
     buy: '/#pricing',
     restore: 'restore.html',
-    support: 'https://github.com/Shoot2Kill-MF/Wavelit-releases/issues',
+    support: 'mailto:wavelit.app@gmail.com',
     price: 'US$4.99',
   };
   document.querySelectorAll('[data-link]').forEach((a) => { a.href = SITE[a.dataset.link] || '#'; });
