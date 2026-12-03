@@ -24,7 +24,7 @@
   const lineDur = (L, i) => { const n = L[i + 1]; return Math.max(1, Math.min(8, (n ? n.t : L[i].t + 4) - L[i].t)); };
 
   const STYLES = {
-    // ---- free ----
+    // ---- the styles ----
     focus(doc, host) {
       return { line(L, i) {
         host.textContent = '';
@@ -43,7 +43,7 @@
         if (t) { cur = el(doc, `line cur fadein ${sizeClass(t)}`, t); host.appendChild(cur); }
       } };
     },
-    // ---- Pro in the reference app (flagged in main.js; unlocked until licensing exists) ----
+    // (which styles are free and which are Pro is decided in lib/catalog.js, not here)
     stack(doc, host) {
       return { line(L, i) {
         host.textContent = '';
@@ -376,9 +376,130 @@
         },
       };
     },
+    // ---- added in 0.9 ----
+    // Vine: a stem grows across the widget; every word hangs from its own node and lights as the stem reaches it.
+    vine(doc, host) {
+      const NS = 'http://www.w3.org/2000/svg';
+      let wrap = null, stem = null, len = 0, nodes = [], labels = [], wt = [], at = [], cur = -2;
+      return {
+        line(L, i) {
+          if (wrap) { const o = wrap; o.classList.add('vn-out'); setTimeout(() => o.remove(), 600); }
+          wrap = null; nodes = []; labels = []; cur = -2;
+          const t = txt(L, i); if (!t) return;
+          wt = wordsOf(L, i);
+          const W = Math.max(200, host.clientWidth || 520), H = Math.max(80, host.clientHeight || 170), n = wt.length, seed = hash(t);
+          const amp = H * 0.1, mid = H * 0.5, ph = (seed % 628) / 100, y = (x) => mid + amp * Math.sin(x / W * Math.PI * 2.2 + ph);
+          wrap = el(doc, 'vn'); host.appendChild(wrap);
+          const svg = doc.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('class', 'vnsvg'); wrap.appendChild(svg);
+          let d = '', x0 = W * 0.05, x1 = W * 0.95;
+          for (let k = 0; k <= 48; k++) { const x = x0 + (x1 - x0) * k / 48; d += (k ? 'L' : 'M') + x.toFixed(1) + ' ' + y(x).toFixed(1); }
+          stem = doc.createElementNS(NS, 'path'); stem.setAttribute('d', d); stem.setAttribute('class', 'vns'); svg.appendChild(stem);
+          len = stem.getTotalLength ? stem.getTotalLength() : (x1 - x0) * 1.1;
+          stem.style.strokeDasharray = len; stem.style.strokeDashoffset = len;
+          at = wt.map((_, k) => (n === 1 ? 0.5 : 0.06 + 0.88 * k / (n - 1)));
+          wt.forEach((x, k) => {
+            const px = x0 + (x1 - x0) * at[k], py = y(px), up = k % 2 === 0, reach = H * (0.17 + 0.06 * ((seed >>> (k % 24)) & 3) / 3);
+            const tw = doc.createElementNS(NS, 'line'); tw.setAttribute('x1', px); tw.setAttribute('y1', py); tw.setAttribute('x2', px); tw.setAttribute('y2', py + (up ? -reach : reach));
+            tw.setAttribute('class', 'vnt'); tw.style.strokeDasharray = reach; tw.style.strokeDashoffset = reach; svg.appendChild(tw);
+            const c = doc.createElementNS(NS, 'circle'); c.setAttribute('cx', px); c.setAttribute('cy', py); c.setAttribute('r', 2.4); c.setAttribute('class', 'vnn'); svg.appendChild(c);
+            nodes.push({ c, tw });
+            const lb = el(doc, 'vnw ' + (up ? 'up' : 'down'), x.w); lb.style.left = (px / W * 100).toFixed(2) + '%'; lb.style.top = ((py + (up ? -reach : reach)) / H * 100).toFixed(2) + '%';
+            wrap.appendChild(lb); labels.push(lb);
+          });
+        },
+        frame(L, i, pos) {
+          if (!wrap) return;
+          const k = wordIdx(wt, pos); if (k === cur) return; cur = k;
+          const upto = k < 0 ? 0 : (at[k] - 0.02 + 0.06) / 1.0;
+          stem.style.strokeDashoffset = (len * (1 - Math.min(1, Math.max(0, upto)))).toFixed(1);
+          nodes.forEach((x, n) => { x.c.classList.toggle('lit', n <= k); x.c.setAttribute('r', n === k ? 4.4 : n < k ? 3.2 : 2.4); if (n <= k) x.tw.style.strokeDashoffset = 0; });
+          labels.forEach((lb, n) => { lb.classList.toggle('lit', n <= k); lb.classList.toggle('now', n === k); });
+        },
+      };
+    },
+    // Web: every line is spun as a web. Each word runs out on its own strand from the middle, and the rings join them.
+    web(doc, host) {
+      const NS = 'http://www.w3.org/2000/svg';
+      let wrap = null, strands = [], rings = [], labels = [], wt = [], cur = -2;
+      return {
+        line(L, i) {
+          if (wrap) { const o = wrap; o.classList.add('wb-out'); setTimeout(() => o.remove(), 600); }
+          wrap = null; strands = []; rings = []; labels = []; cur = -2;
+          const t = txt(L, i); if (!t) return;
+          wt = wordsOf(L, i);
+          const W = Math.max(200, host.clientWidth || 520), H = Math.max(80, host.clientHeight || 170), n = Math.max(1, wt.length), seed = hash(t);
+          const cx = W / 2, cy = H / 2, rx = W * 0.36, ry = H * 0.34, turn = ((seed % 360) / 360) * Math.PI * 2;
+          const pt = (k, f) => { const a = turn + (k / n) * Math.PI * 2; return [cx + Math.cos(a) * rx * f, cy + Math.sin(a) * ry * f]; };
+          wrap = el(doc, 'wb'); host.appendChild(wrap);
+          const svg = doc.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('class', 'wbsvg'); wrap.appendChild(svg);
+          wt.forEach((x, k) => {
+            const [ex, ey] = pt(k, 1), ln = doc.createElementNS(NS, 'line'), l = Math.hypot(ex - cx, ey - cy);
+            ln.setAttribute('x1', cx); ln.setAttribute('y1', cy); ln.setAttribute('x2', ex); ln.setAttribute('y2', ey); ln.setAttribute('class', 'wbs');
+            ln.style.strokeDasharray = l; ln.style.strokeDashoffset = l; svg.appendChild(ln); strands.push(ln);
+            const lb = el(doc, 'wbw', x.w); lb.style.left = (ex / W * 100).toFixed(2) + '%'; lb.style.top = (ey / H * 100).toFixed(2) + '%';
+            if (ex < cx - 4) lb.classList.add('l'); else if (ex > cx + 4) lb.classList.add('r');
+            wrap.appendChild(lb); labels.push(lb);
+          });
+          // the rings: between this strand and the last, at three depths
+          for (let k = 1; k < wt.length; k++) {
+            const seg = [];
+            for (const f of [0.34, 0.6, 0.84]) {
+              const [ax, ay] = pt(k - 1, f), [bx, by] = pt(k, f), r = doc.createElementNS(NS, 'path');
+              const mx = (ax + bx) / 2 + (cx - (ax + bx) / 2) * 0.12, my = (ay + by) / 2 + (cy - (ay + by) / 2) * 0.12;
+              r.setAttribute('d', `M${ax.toFixed(1)} ${ay.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)}`); r.setAttribute('class', 'wbr');
+              const l = Math.hypot(bx - ax, by - ay) * 1.05; r.style.strokeDasharray = l; r.style.strokeDashoffset = l; svg.appendChild(r); seg.push(r);
+            }
+            rings.push(seg);
+          }
+        },
+        frame(L, i, pos) {
+          if (!wrap) return;
+          const k = wordIdx(wt, pos); if (k === cur) return; cur = k;
+          strands.forEach((ln, n) => { if (n <= k) ln.style.strokeDashoffset = 0; ln.classList.toggle('now', n === k); });
+          rings.forEach((seg, n) => { if (n + 1 <= k) seg.forEach((r) => { r.style.strokeDashoffset = 0; }); });
+          labels.forEach((lb, n) => { lb.classList.toggle('lit', n <= k); lb.classList.toggle('now', n === k); });
+        },
+      };
+    },
+    // Wall: words land one at a time on a wall that slowly turns in 3D; each new line flies the old wall away.
+    wall(doc, host) {
+      let stage = null, ws = [], wt = [], cur = -2;
+      return {
+        line(L, i) {
+          if (stage) { const o = stage; o.classList.add('wl-out'); setTimeout(() => o.remove(), 650); }
+          stage = null; ws = []; cur = -2;
+          const t = txt(L, i); if (!t) return;
+          wt = wordsOf(L, i);
+          stage = el(doc, 'wl'); const wall = el(doc, 'wlwall ' + sizeClass(t)); stage.appendChild(wall);
+          wall.style.animationDelay = '-' + ((hash(t) % 900) / 100).toFixed(2) + 's';     // every line starts the drift somewhere else
+          wt.forEach((x) => { const w = el(doc, 'wlw', x.w); wall.appendChild(w); ws.push(w); });
+          host.appendChild(stage); fit(host, wall);
+        },
+        frame(L, i, pos) {
+          if (!stage) return;
+          const k = wordIdx(wt, pos); if (k === cur) return; cur = k;
+          ws.forEach((w, n) => { w.classList.toggle('in', n <= k); w.classList.toggle('now', n === k); });
+        },
+      };
+    },
   };
 
   const createRenderer = (doc, host, style, opts) => (STYLES[style] || STYLES.focus)(doc, host, opts || {});
-  const api = { STYLES, createRenderer };
+  // Typefaces for the lyrics. All ship with Windows 10 and 11, so nothing is downloaded.
+  const FONTS = {
+    segoe: "'Segoe UI Variable Display','Segoe UI',system-ui,sans-serif", bahnschrift: "Bahnschrift,'Segoe UI',sans-serif",
+    georgia: "Georgia,'Times New Roman',serif", palatino: "'Palatino Linotype','Book Antiqua',Georgia,serif",
+    trebuchet: "'Trebuchet MS','Segoe UI',sans-serif", impact: "Impact,'Arial Black',sans-serif",
+    consolas: "'Cascadia Code',Consolas,monospace", ink: "'Ink Free','Segoe Print','Segoe UI',cursive",
+  };
+  // Applies the lyric look settings (font, text and highlight colours) to a lyrics host element.
+  // The highlight replaces the album/theme accent only when colours are set to your own.
+  function applyLook(host, s) {
+    host.style.setProperty('--lfont', FONTS[s.lyricsFont] || FONTS.segoe);
+    const own = s.lyricsColorMode === 'custom';
+    host.style.setProperty('--ltext', own && s.lyricsText ? s.lyricsText : '#fff');
+    return own && s.lyricsHighlight ? s.lyricsHighlight : null;
+  }
+  const api = { STYLES, createRenderer, FONTS, applyLook };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.SonaraLyricStyles = api;
 })(this);
