@@ -6,7 +6,7 @@
     buy: '/#pricing',
     restore: 'restore.html',
     support: 'mailto:wavelit.app@gmail.com',
-    price: 'US$4.99',
+    price: 'US$7.99',
   };
   document.querySelectorAll('[data-link]').forEach((a) => { a.href = SITE[a.dataset.link] || '#'; });
   // No checkout yet: say so on the button rather than linking back to this page
@@ -170,7 +170,7 @@
     }
   }
   chips($('#vizChips'), [['halo', 'Ring'], ['bars', 'Bars'], ['orb', 'Orb'], ['aurora', 'Aurora'], ['vinyl', 'Vinyl'], ['scope', 'Scope']], 'visualizer', (id) => { if (id !== S.visualizer) { prevViz = S.visualizer; vizSwapT0 = performance.now(); S.visualizer = id; } });
-  chips($('#lyrChips'), [['kinetic', 'Kinetic'], ['thread', 'Thread'], ['karaoke', 'Karaoke'], ['scroll', 'Scroll'], ['code', 'Code'], ['starmap', 'Star map']], 'lyricsStyle', setLyricStyle);
+  chips($('#lyrChips'), [['kinetic', 'Kinetic'], ['thread', 'Thread'], ['karaoke', 'Karaoke'], ['scroll', 'Scroll'], ['code', 'Code'], ['starmap', 'Star map'], ['web', 'Web'], ['wall', 'Wall']], 'lyricsStyle', setLyricStyle);
   chips($('#glowChips'), [['chase', 'Comet'], ['rim', 'Rim'], ['corners', 'Brackets'], ['spectrum', 'Spectrum'], ['steady', 'Edge'], ['off', 'Off']], 'glow', (id) => { if (S.glow === 'off' && id !== 'off') igniteT0 = performance.now(); S.glow = id; });
 
   if (SHOT) window.sonaraShot = (kind, id) => { const el = document.querySelector({ viz: '#vizChips', lyr: '#lyrChips', glow: '#glowChips' }[kind]); const b = [...el.querySelectorAll('.chip')].find((c) => c.dataset.id === id); if (b) b.click(); else if (kind === 'viz') { prevViz = S.visualizer; vizSwapT0 = performance.now(); S.visualizer = id; } };
@@ -227,8 +227,8 @@
     if (heroPrev >= 0) { one(HERO[heroPrev], 1 - sp); one(HERO[heroI], sp); } else one(HERO[heroI], 1);
   }
 
-  // ---------- lyrics gallery: four word-by-word styles on the demo song ----------
-  const LYG = [['kinetic', 'Kinetic'], ['thread', 'Thread'], ['code', 'Code'], ['starmap', 'Star map']];
+  // ---------- lyrics gallery: six word-by-word styles on the demo song ----------
+  const LYG = [['kinetic', 'Kinetic'], ['thread', 'Thread'], ['code', 'Code'], ['starmap', 'Star map'], ['vine', 'Vine'], ['web', 'Web']];
   const lyTiles = LYG.map(([id, label]) => {
     const d = document.createElement('div'); d.className = 'lytile';
     const frame = document.createElement('div'); frame.className = 'lyframe';

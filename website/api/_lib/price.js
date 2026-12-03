@@ -4,9 +4,9 @@
 // that only this server contacts, so visitors' browsers never talk to a third party. Checkout converts at its own live
 // rate, so this is a close guide rather than the exact charge.
 
-const BASE_USD = 4.99;                                    // set by `npm run configure` from launch.config.json
+const BASE_USD = 7.99;                                    // set by `npm run configure` from launch.config.json
 // Exact prices for chosen currencies (the same ones go into Dodo → product → Localized Pricing). Others are converted live.
-const FIXED = {"INR":449,"EUR":4.99,"GBP":3.99,"CAD":6.99,"AUD":7.99,"JPY":800};   // set by `npm run configure` from localPrices
+const FIXED = {"INR":649,"EUR":7.99,"GBP":6.99,"CAD":10.99,"AUD":11.99,"JPY":1200};   // set by `npm run configure` from localPrices
 const RATES_URL = 'https://open.er-api.com/v6/latest/USD';
 const RATES_TTL = 6 * 3600 * 1000;
 

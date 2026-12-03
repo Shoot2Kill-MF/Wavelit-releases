@@ -74,7 +74,8 @@ section { scroll-margin-top: 20px; }
 h2 { margin: 0; font: 300 clamp(32px, 4.2vw, 52px)/1.05 var(--display); font-stretch: 125%; letter-spacing: -.015em; max-width: 22ch; text-wrap: balance; }
 h3 { margin: 0 0 8px; font: 600 17px var(--display); }
 .sub { color: var(--haze); margin: 14px 0 0; }
-.facts { max-width: 1180px; margin: 0 auto; padding: 110px 24px 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.facts { max-width: 1180px; margin: 0 auto; padding: 110px 24px 20px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
+@media (max-width: 1000px) { .facts { grid-template-columns: repeat(2, 1fr); } }
 .facts p { margin: 0; color: var(--haze); font-size: 16px; }
 .styles { max-width: 1180px; margin: 0 auto; padding: 100px 24px 0; }
 .gallery { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; margin-top: 36px; border-radius: 14px; overflow: hidden; }
