@@ -2,7 +2,8 @@
   'use strict';
   // ---------- your links: change these before you launch ----------
   const SITE = {
-    download: 'https://github.com/Shoot2Kill-MF/Wavelit-releases/releases/latest/download/Wavelit-Setup.exe',
+    download: 'https://apps.microsoft.com/detail/9N4PTW0XSB7C',
+    installer: 'https://github.com/Shoot2Kill-MF/Wavelit-releases/releases/latest/download/Wavelit-Setup.exe',
     buy: 'https://checkout.dodopayments.com/buy/pdt_0NtUd3gyX94XWKlOYhU35?quantity=1',
     restore: 'restore.html',
     support: 'mailto:wavelit.app@gmail.com',
@@ -17,7 +18,7 @@
   dl.innerHTML = '<p><b>Your download has started.</b> Open Wavelit-Setup.exe when it finishes. If Windows says it protected your PC, choose <b>More info</b>, then <b>Run anyway</b>. That message appears for new apps until enough people have installed them.</p><button type="button" class="btn small">Got it</button>';
   dl.querySelector('button').onclick = () => { dl.hidden = true; };
   document.body.append(dl);
-  if (/\.exe$/i.test(SITE.download)) document.querySelectorAll('[data-link=download]').forEach((a) => a.addEventListener('click', () => { dl.hidden = false; }));
+  document.querySelectorAll('[data-link=download], [data-link=installer]').forEach((a) => { if (/\.exe$/i.test(a.href)) a.addEventListener('click', () => { dl.hidden = false; }); });
   document.querySelectorAll('[data-price], [data-price-short]').forEach((e) => { e.textContent = SITE.price; });
   // The same price in the visitor's currency, worked out by our own server from the country of the connection
   fetch('/api/price').then((r) => (r.ok ? r.json() : null)).then((j) => {

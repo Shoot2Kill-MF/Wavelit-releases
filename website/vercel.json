@@ -58,6 +58,11 @@
     },
     {
       "source": "/download",
+      "destination": "https://apps.microsoft.com/detail/9N4PTW0XSB7C",
+      "permanent": false
+    },
+    {
+      "source": "/installer",
       "destination": "https://github.com/Shoot2Kill-MF/Wavelit-releases/releases/latest/download/Wavelit-Setup.exe",
       "permanent": false
     }
