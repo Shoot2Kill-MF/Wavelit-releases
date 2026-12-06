@@ -53,7 +53,7 @@
   "redirects": [
     {
       "source": "/buy",
-      "destination": "/#pricing",
+      "destination": "https://checkout.dodopayments.com/buy/pdt_0NtUd3gyX94XWKlOYhU35?quantity=1",
       "permanent": false
     },
     {

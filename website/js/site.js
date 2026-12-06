@@ -3,7 +3,7 @@
   // ---------- your links: change these before you launch ----------
   const SITE = {
     download: 'https://github.com/Shoot2Kill-MF/Wavelit-releases/releases/latest/download/Wavelit-Setup.exe',
-    buy: '/#pricing',
+    buy: 'https://checkout.dodopayments.com/buy/pdt_0NtUd3gyX94XWKlOYhU35?quantity=1',
     restore: 'restore.html',
     support: 'mailto:wavelit.app@gmail.com',
     price: 'US$7.99',
